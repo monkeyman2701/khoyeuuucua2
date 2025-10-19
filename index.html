@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc mừng 20/10</title>
+
+  <!-- Font chữ -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Poppins:wght@400;600&family=Dancing+Script&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: "Poppins", sans-serif;
+      color: #ff4d88;
+      text-align: center;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-top: 40px;
+      animation: fadeIn 2s ease-in-out;
+      line-height: 1.5;
+    }
+
+    .slideshow-container {
+      position: relative;
+      max-width: 850px;
+      margin: 40px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .fade {
+      animation-name: fade;
+      animation-duration: 1.5s;
+    }
+
+    @keyframes fade {
+      from {opacity: 0.4;}
+      to {opacity: 1;}
+    }
+
+    .gallery {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 2s ease-in;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* 🌸 LỜI CHÚC ĐẸP – dịu và sang */
+    .message {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 35px;
+      margin: 60px auto;
+      max-width: 800px;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(255, 180, 200, 0.4);
+      font-family: "Poppins", "Quicksand", sans-serif;
+      color: #d63384;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      text-align: justify;
+      backdrop-filter: blur(8px);
+      animation: fadeIn 2.5s ease-in-out;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .message:hover {
+      transform: scale(1.01);
+      box-shadow: 0 0 35px rgba(255, 150, 180, 0.6);
+    }
+
+    .message h2 {
+      font-family: "Quicksand", "Poppins", sans-serif;
+      font-size: 1.8rem;
+      color: #e75480;
+      margin-bottom: 20px;
+      text-shadow: 0 0 8px rgba(255, 180, 200, 0.5);
+    }
+
+    .message p {
+      font-family: "Poppins", "Quicksand", sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      background: linear-gradient(90deg, #e75480, #ff99b9, #ffccd5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 🌷 ĐOẠN KINH THÁNH PHÁT SÁNG */
+    .bible-box {
+      margin: 40px auto;
+      padding: 25px;
+      max-width: 650px;
+      background: rgba(255, 245, 248, 0.95);
+      border: 2px solid #ff99cc;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(255, 182, 193, 0.6);
+      font-family: "Quicksand", "Poppins", sans-serif;
+      color: #ff4d88;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      text-align: center;
+      animation: glow 3s ease-in-out infinite alternate;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .bible-box:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 35px rgba(255, 150, 180, 0.7);
+    }
+
+    .bible-box p {
+      margin: 0;
+    }
+
+    .bible-box span {
+      display: block;
+      font-size: 1rem;
+      font-style: italic;
+      color: #ff7faa;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 10px rgba(255, 192, 203, 0.4),
+                    0 0 20px rgba(255, 160, 190, 0.2);
+        text-shadow: 0 0 5px #ffd6e0;
+      }
+      to {
+        box-shadow: 0 0 25px rgba(255, 170, 200, 0.8),
+                    0 0 40px rgba(255, 150, 180, 0.6);
+        text-shadow: 0 0 15px #ff80aa, 0 0 25px #ffa6c9;
+      }
+    }
+
+    /* Bảng mở đầu */
+    #startOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 182, 193, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-size: 1.5rem;
+      z-index: 10000;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      animation: fadeIn 1s ease-in-out;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #startOverlay:hover {
+      background: rgba(255, 105, 180, 0.9);
+      transition: 0.5s;
+    }
+
+    #startOverlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease-out;
+    }
+
+    /* Lightbox (xem ảnh to) */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    #lightbox img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.5rem;
+        margin: 20px 10px;
+      }
+      .slideshow-container { max-width: 95%; margin: 20px auto; }
+      .slide { height: 250px; }
+      .gallery { grid-template-columns: 1fr; gap: 15px; }
+      .gallery img { height: 250px; }
+      .message { margin: 20px 10px; padding: 20px; font-size: 1rem; }
+      .message p { font-size: 1.1rem; }
+      .bible-box { font-size: 1.1rem; margin: 20px 10px; padding: 15px; }
+      #startOverlay { font-size: 1.2rem; }
+      footer { font-size: 12px; }
+    }
+
+    footer {
+      font-size: 14px;
+      color: #ff80aa;
+      margin-bottom: 25px;
+      opacity: 0.8;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div id="startOverlay">
+    🌸 Hãy chạm vào đây để bắt đầu điều bất ngờ 🌸
+  </div>
+
+  <h1>💐 Chúc mừng Ngày Phụ Nữ Việt Nam 20/10 💐<br />khờ yêu</h1>
+
+  <audio id="bgm" loop>
+    <source src="Thằng Điên - Justatee x Phương Ly _ Piano Cover.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="slideshow-container">
+    <img class="slide fade" src="1.jpg" />
+    <img class="slide fade" src="2.jpg" />
+    <img class="slide fade" src="3.jpg" />
+    <img class="slide fade" src="4.jpg" />
+  </div>
+
+  <div class="gallery" id="gallery">
+    <img src="1.jpg" alt="Kỷ niệm 1" />
+    <img src="2.jpg" alt="Kỷ niệm 2" />
+    <img src="3.jpg" alt="Kỷ niệm 3" />
+    <img src="4.jpg" alt="Kỷ niệm 4" />
+  </div>
+
+  <div id="lightbox"><img src="" alt="Xem ảnh to" /></div>
+
+  <div class="message">
+    <h2>🌸 Gửi đến Bé Khờ xinh đẹp cuti của 2🌸</h2>
+    <p>
+      Bé khờ à,,<br><br>
+      Anh không biết phải bắt đầu từ đâu để nói hết lòng biết ơn và thương mến dành cho em. Trong những ngày anh yếu lòng, khi mọi thứ dường như nặng nề và trống rỗng nhất, em đã ở đó — lặng lẽ, dịu dàng nhưng đầy ấm áp.
+Em không chỉ lắng nghe, mà còn khiến anh cảm nhận được rằng: giữa thế giới rộng lớn này, vẫn còn có một người thật lòng quan tâm và tin tưởng anh.
+      <br><br>
+      Dù không cùng huyết thống, nhưng tình cảm anh dành cho em lại chân thật như dành cho một người em ruột thịt. Cảm ơn em vì đã luôn ở bên, vì nụ cười trong sáng, vì sự ngốc nghếch đáng yêu mà anh gọi bằng cái tên thân thương – bé khờ.
+Em đã giúp anh hiểu rằng: đôi khi, chỉ cần một tấm lòng chân thành cũng đủ để sưởi ấm cả một trái tim đang lạnh giá.
+      <br><br>
+      Mong rằng cuộc sống của em sẽ luôn tràn đầy niềm vui, bình an và nụ cười hồn nhiên ấy sẽ mãi không tắt.
+Anh luôn cầu chúc cho em – cô bé khờ của anh – được hạnh phúc, được yêu thương
+    </p>
+  </div>
+
+
+  <footer>Cre by Minh Duy 💫</footer>
+
+  <script>
+    function createFalling() {
+      const el = document.createElement("div");
+      el.classList.add("falling");
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = Math.random() * 3 + 2 + "s";
+      el.style.background = ["#ffb6c1", "#ffc0cb", "#ffe4e1"][Math.floor(Math.random() * 3)];
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+    }
+
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slide");
+    const gallery = document.getElementById("gallery");
+    function showSlides() {
+      for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+      slideIndex++;
+      if (slideIndex > slides.length) {
+        document.querySelector(".slideshow-container").style.display = "none";
+        gallery.style.display = "grid";
+        setTimeout(() => (gallery.style.opacity = 1), 100);
+        return;
+      }
+      slides[slideIndex - 1].style.display = "block";
+      setTimeout(showSlides, 1800);
+    }
+
+    const startOverlay = document.getElementById("startOverlay");
+    const bgm = document.getElementById("bgm");
+
+    startOverlay.addEventListener("click", () => {
+      startOverlay.classList.add("hidden");
+      setTimeout(() => startOverlay.remove(), 1000);
+      bgm.volume = 0.6;
+      bgm.play();
+      setInterval(createFalling, 200);
+      setTimeout(showSlides, 250);
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+
+    document.querySelectorAll("#gallery img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.style.display = "flex";
+      });
+    });
+
+    lightbox.addEventListener("click", e => {
+      if (e.target !== lightboxImg) lightbox.style.display = "none";
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lightbox.style.display = "none";
+    });
+  </script>
+</body>
+</html>
